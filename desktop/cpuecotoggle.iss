@@ -18,7 +18,7 @@
 #endif
 
 [Setup]
-AppId={{E81247BA-698B-569E-A6DE-E1E1C366EEFB}
+AppId={{6B281A28-7311-5570-93DB-417574EF3E64}
 AppName=CPUEcoToggle
 AppVersion={#AppVersion}
 AppVerName=CPUEcoToggle {#AppVersion}
