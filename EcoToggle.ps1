@@ -363,6 +363,11 @@ $fullSpeedJobs = @(
     # every new and sent mail and waits for its answer, so Outlook itself can freeze that long.)
     @{ Name = 'pythonw'; CommandLineContains = 'Titip.pyw' }                    # Titip: Outlook mail on the phone
     @{ Name = 'pythonw'; CommandLineContains = 'outlook_archiver.py' }          # moves new mail to the archive; Outlook waits for it
+    # Hourly and daily robots with a time limit in Task Scheduler.
+    # (2026-12-09: on a PC at 100% CPU the status bot got 0.2 s of processor time in 15 minutes at
+    # low priority; its GitHub calls timed out and nothing was uploaded from 11:21 to 12:41.)
+    @{ Name = 'pythonw'; CommandLineContains = 'statusbot\collect.py' }         # hourly upload to the Telegram status bot
+    @{ Name = 'pythonw'; CommandLineContains = 'earnings-robot\run.pyw' }       # daily earnings check (16:40 and 17:40)
 )
 $reapplyEveryTicks = 10               # 10 x 3 s = 30 s
 $guardCommitFreeGB = 6                # warn when less virtual memory than this is left

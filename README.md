@@ -87,6 +87,11 @@ at a time. The phone waited that long for Titip to answer. Outlook calls the arc
 new and sent mail and waits for its answer, so a slowed archiver can freeze Outlook as well. Both
 use almost no CPU, so leaving them at full speed costs nothing.
 
+Two robots with a time limit in Task Scheduler are on the list too: the hourly **status bot**
+(`statusbot\collect.py`) and the daily **earnings robot** (`earnings-robot\run.pyw`). Measured on
+2026-12-09 on a PC at 100% CPU: at low priority the status bot got 0.2 s of processor time in
+15 minutes, its GitHub calls timed out and nothing was uploaded for 80 minutes.
+
 A change to these lists takes effect the next time CPU Eco Toggle starts (Exit in the tray menu,
 then start it again, or the next sign-in).
 
