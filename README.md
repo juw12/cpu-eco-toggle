@@ -95,6 +95,11 @@ Two robots with a time limit in Task Scheduler are on the list too: the hourly *
 2026-12-09 on a PC at 100% CPU: at low priority the status bot got 0.2 s of processor time in
 15 minutes, its GitHub calls timed out and nothing was uploaded for 80 minutes.
 
+The **token throughput guard** (`throughput_guard.py` in the crash-guard folder) is on the list
+since 2026-12-10. It sends a Telegram message when the PC is too full for the token pools, so it
+has to run exactly then, and it times how long a program takes to start: at low priority that
+time would be its own waiting, not the PC's.
+
 A change to these lists takes effect the next time CPU Eco Toggle starts (Exit in the tray menu,
 then start it again, or the next sign-in).
 
