@@ -100,6 +100,11 @@ since 2026-12-10. It sends a Telegram message when the PC is too full for the to
 has to run exactly then, and it times how long a program takes to start: at low priority that
 time would be its own waiting, not the PC's.
 
+The **Cairn watcher** that starts with the computer (`pythonw -m cairn ... vibe watch --every=60`)
+is on the list since 2026-12-10 as well. While the Cairn app is closed it hands the Telegram status
+over; at low priority on a PC at 100% CPU one of its passes took 10 to 15 minutes and the status
+reached the bot hours late.
+
 A change to these lists takes effect the next time CPU Eco Toggle starts (Exit in the tray menu,
 then start it again, or the next sign-in).
 
