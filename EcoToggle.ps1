@@ -348,6 +348,13 @@ $backgroundNames = @(
 # A job is a process with this name whose command line contains the text, plus everything it starts.
 $ecoOnlyJobs = @(
     @{ Name = 'opencode'; CommandLineContains = '--title "queue: ' }   # OpenCode research queue workers
+    # (2026-12-09: the same thing happened to the two token pools. The PC was overloaded from 08:00
+    # until about 02:00; at low priority their OpenCode and Talos workers needed 40 to 350 s for one
+    # file read, 64 lab jobs ran into the 100-minute limit and 14 finished, and the day ended at
+    # 1.3 B AICC tokens after 2.9 B the day before.)
+    @{ Name = 'opencode'; CommandLineContains = '--title "Lab: ' }         # Millennium lab pool, OpenCode workers
+    @{ Name = 'python'; CommandLineContains = '-m talos run' }             # Millennium lab pool, Talos workers
+    @{ Name = 'opencode'; CommandLineContains = '--title "work pool: ' }   # work research pool workers
 )
 # Jobs that are never slowed, ON or OFF: scheduled work with a deadline. Same matching as above.
 # (2026-11-16: the guard put the Monday weekly reports at low priority on a PC at 100% CPU; their

@@ -71,7 +71,10 @@ is ON, and run at full speed while it is OFF. Slowed means fewer cores; their pr
 lowered, because at low priority on a PC at 100% CPU they got no CPU at all. The list is
 `$ecoOnlyJobs` in `EcoToggle.ps1`: a process name plus a text its command line must contain. It
 covers that process and everything it starts. By default it holds the OpenCode research queue
-workers (`opencode ... --title "queue: ..."`).
+workers (`opencode ... --title "queue: ..."`) and the workers of the two token pools: the
+Millennium lab (`opencode ... --title "Lab: ..."`, `python -m talos run ...`) and the work research
+pool (`opencode ... --title "work pool: ..."`). When those make the PC sluggish, switch ON: they
+then stay off 3 of 8 cores.
 
 **Full-speed jobs** are never slowed, ON or OFF: no low priority, no core limit and no memory
 trim. Use it for scheduled work with a deadline. The list is `$fullSpeedJobs` in `EcoToggle.ps1`,
