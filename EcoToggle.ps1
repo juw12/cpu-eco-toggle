@@ -379,6 +379,12 @@ $fullSpeedJobs = @(
     # run exactly then, and it times how long a program takes to start: at low priority that time
     # would be its own waiting, not the PC's. (2026-12-10)
     @{ Name = 'pythonw'; CommandLineContains = 'throughput_guard.py' }          # token throughput guard (crash-guard)
+    # The Cairn watcher that starts with the computer. While the Cairn app is closed it is what hands
+    # the Telegram status over, so the daily report needs it to keep up.
+    # (2026-12-10: at low priority on a PC at 100% CPU one of its passes took 10 to 15 minutes and the
+    # status reached the bot hours late. Two test programs started at Normal were both lowered by this
+    # guard 95 s later. Cairn puts itself back every 5 s; on this list it is not lowered at all.)
+    @{ Name = 'pythonw'; CommandLineContains = 'vibe watch --every' }           # Cairn watcher (Startup folder)
 )
 $reapplyEveryTicks = 10               # 10 x 3 s = 30 s
 $guardCommitFreeGB = 6                # warn when less virtual memory than this is left
