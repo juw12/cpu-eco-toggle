@@ -385,6 +385,11 @@ $fullSpeedJobs = @(
     # status reached the bot hours late. Two test programs started at Normal were both lowered by this
     # guard 95 s later. Cairn puts itself back every 5 s; on this list it is not lowered at all.)
     @{ Name = 'pythonw'; CommandLineContains = 'vibe watch --every' }           # Cairn watcher (Startup folder)
+    # The outbox that sends the queued mails, one a run, started every half hour by the GitHub runner.
+    # (2026-12-14: at low priority on a PC at 100% CPU a run got 2 s of processor time in 15 minutes;
+    # Gmail dropped its connections, 6 runs failed and 2 were ended at the 20 minute limit. It finished
+    # 2.5 minutes after it was put back to Normal. It also puts itself back every 5 s.)
+    @{ Name = 'python'; CommandLineContains = 'send_due.py' }                   # outbox mails (runner job-digest)
 )
 $reapplyEveryTicks = 10               # 10 x 3 s = 30 s
 $guardCommitFreeGB = 6                # warn when less virtual memory than this is left
